@@ -5,6 +5,7 @@ const categoryRoutes = Router();
 
 categoryRoutes.post("/", categoryController.create);
 categoryRoutes.get("/", categoryController.findAll);
+categoryRoutes.get("/:id", categoryController.findById);
 /*
     Parâmetros de Rota vs Query Params
     Parâmetros de Rota -> Fazer parte da URL e identificar um recurso   
@@ -17,5 +18,6 @@ categoryRoutes.get("/", categoryController.findAll);
         -> request.query.produto
 */
 categoryRoutes.put("/:id", categoryController.update);
+categoryRoutes.delete("/:id", categoryController.delete);
 
 export default categoryRoutes;

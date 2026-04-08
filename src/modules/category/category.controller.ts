@@ -29,6 +29,20 @@ class CategoryController{
         return response.status(200).json(categories);
     }
 
+    public async findById(request: Request, response: Response): Promise<Response> {
+        const {id} = request.params;
+
+        if(!id || typeof id !== "string") {
+            return response.status(400).json({
+                message: "Id inválido",
+            });
+        }
+
+        const category = await categoryService.findById(id);
+
+        return response.status(200).json(category);
+    }
+
     public async update(request: Request, response: Response): Promise<Response> {
         const {id} = request.params;
         const {name, description, active} = request.body;
@@ -50,6 +64,23 @@ class CategoryController{
 
         return response.status(200).json(category);
     }
+
+    public async delete(request: Request, response: Response): Promise<Response> {
+        const {id} = request.params;
+       
+        if(!id || typeof id !== "string") {
+            return response.status(400).json({
+                message: "id inválido!"
+            });
+        }
+         await categoryService.delete(id);
+
+        return response.status(200).json({
+            message: "Categoria deletada com sucesso!"
+        });
+
+    }
+
 }
 
 
