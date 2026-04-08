@@ -1,4 +1,5 @@
 import { Router } from "express";
+import categoryRoutes from "./modules/category/category.routes.js";
 
 const routes = Router();
 
@@ -7,5 +8,8 @@ routes.get("/teste", (request, response) => {
         message: "Endpoint de teste funcionando",
     });
 });
+
+
+routes.use("/categories", categoryRoutes)   
 
 export default routes;
